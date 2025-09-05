@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Montplaisir – Café d'Exception</title>
+  <!-- Import de polices originales pour un style haut de gamme -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome pour les pictogrammes sociaux -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-dxFHy9+V1VDZnRoaZqbOE3KIrWnPd2o0D+qS8p2xVsIR5PztPmhuVoQmCzuUzhE5aR+KtDE/qGAZOwK3DOUxOQ==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barre de navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#" class="brand">Café Montplaisir</a>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#offre">Offres</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="btn nav-btn">Réserver</a>
+    </div>
+  </header>
+
+  <!-- Hero avec image de barista -->
+  <section class="hero">
+    <img src="images/hero.jpg" alt="Barista versant un latte" class="hero-bg">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Infusé à la perfection</h1>
+      <p class="hero-subtitle">Savourez l'excellence d'un espresso préparé avec passion.</p>
+      <a href="#menu" class="btn hero-btn">Découvrir nos boissons</a>
+    </div>
+  </section>
+
+  <!-- Section des boissons vedettes -->
+  <section id="menu" class="featured">
+    <div class="container">
+      <h2 class="section-title">Boissons à la une</h2>
+      <p class="section-subtitle">Nos créations signatures, soigneusement sélectionnées pour les fins palais.</p>
+      <div class="cards">
+        <article class="card">
+          <img src="images/espresso.jpg" alt="Espresso" />
+          <h3>Espresso Intense</h3>
+          <p>Un shot d'énergie aux arômes riches et une crema soyeuse.</p>
+          <a href="#contact" class="btn card-btn">Commander</a>
+        </article>
+        <article class="card">
+          <img src="images/iced.jpg" alt="Café glacé" />
+          <h3>Café Glacé</h3>
+          <p>Douceur rafraîchissante préparée à froid pour un goût subtil.</p>
+          <a href="#contact" class="btn card-btn">Commander</a>
+        </article>
+        <article class="card">
+          <img src="images/cappuccino.jpg" alt="Cappuccino" />
+          <h3>Cappuccino Crémeux</h3>
+          <p>Alliance parfaite entre espresso et mousse de lait onctueuse.</p>
+          <a href="#contact" class="btn card-btn">Commander</a>
+        </article>
+      </div>
+      <div class="highlight-row">
+        <div class="highlight-card">
+          <div class="highlight-text">
+            <h4>Un café offert</h4>
+            <p>Pour l'achat d'un croissant, votre café est offert.</p>
+            <a href="#contact" class="btn small">En profiter</a>
+          </div>
+          <img src="images/croissant.jpg" alt="Croissant et café" />
+        </div>
+        <div class="highlight-card dark">
+          <div class="highlight-text">
+            <h4>Frappé Gourmand</h4>
+            <p>Milkshake glacé à la vanille et chantilly fraîche.</p>
+            <a href="#contact" class="btn small">Commander</a>
+          </div>
+          <img src="images/beans.jpg" alt="Café gourmand" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Offre du jour et Newsletter avec bords inclinés -->
+  <section id="offre" class="daily">
+    <div class="container daily-grid">
+      <div class="daily-card">
+        <h3>Offre du jour</h3>
+        <p>Viennoiserie et café pour <strong>5 €</strong>.</p>
+        <a href="#contact" class="btn">Je réserve</a>
+      </div>
+      <div class="daily-image">
+        <img src="images/croissant.jpg" alt="Viennoiserie et café" />
+      </div>
+      <div class="newsletter-card">
+        <h3>Restez informé</h3>
+        <p>Abonnez‑vous pour recevoir nos nouveautés et offres exclusives.</p>
+        <form onsubmit="event.preventDefault(); alert('Merci pour votre inscription !');">
+          <input type="email" placeholder="Votre e‑mail" required />
+          <button type="submit" class="btn">S’abonner</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pied de page -->
+  <!-- Section Contact et Réservation -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-grid">
+      <div class="contact-card general-contact animate">
+        <h3>Nous contacter</h3>
+        <p>Une question, une demande&nbsp? Envoyez‑nous un message, nous vous répondrons rapidement.</p>
+        <form onsubmit="event.preventDefault(); alert('Merci pour votre message !');">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" required />
+          <label for="courriel">E‑mail</label>
+          <input type="email" id="courriel" name="courriel" required />
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+          <button type="submit" class="btn">Envoyer</button>
+        </form>
+      </div>
+      <div class="contact-card reservation-contact animate">
+        <h3>Réserver une table</h3>
+        <p>Indiquez vos informations et nous préparerons votre venue.</p>
+        <form onsubmit="event.preventDefault(); alert('Votre réservation est bien enregistrée !');">
+          <label for="r-nom">Nom</label>
+          <input type="text" id="r-nom" name="r-nom" required />
+          <label for="r-date">Date</label>
+          <input type="date" id="r-date" name="r-date" required />
+          <label for="r-heure">Heure</label>
+          <input type="time" id="r-heure" name="r-heure" required />
+          <label for="r-personnes">Personnes</label>
+          <input type="number" id="r-personnes" name="r-personnes" min="1" max="10" value="2" required />
+          <button type="submit" class="btn">Réserver</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Café Montplaisir</h4>
+        <p>Le repaire des amateurs de café à Lyon.</p>
+      </div>
+      <div>
+        <h4>Nos boissons</h4>
+        <ul>
+          <li><a href="#menu">Espressos</a></li>
+          <li><a href="#menu">Boissons glacées</a></li>
+          <li><a href="#menu">Cappuccinos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>12 rue du Bonheur, Lyon</li>
+          <li>04 12 34 56 78</li>
+          <li><a href="mailto:bonjour@cafemontplaisir.fr">bonjour@cafemontplaisir.fr</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Suivez‑nous</h4>
+        <div class="socials">
+          <!-- Icônes des réseaux sociaux -->
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">© 2025 Café Montplaisir. Tous droits réservés.</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

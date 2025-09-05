@@ -1,0 +1,489 @@
+/* Palette inspirée des cafés de spécialité et du mockup fourni */
+:root {
+  --brown: #4e2a1c;
+  --brown-dark: #3a2417;
+  --beige: #f5f1e8;
+  --cream: #efe6d7;
+  --accent: #c78a4c;
+  --light: #ffffff;
+  --text-dark: #3b2a24;
+  --text-light: #ffffff;
+}
+
+/* Réinitialisation */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+/*
+ * Effet d'éclaboussure pour le curseur.
+ * Chaque éclaboussure est un cercle coloré qui se crée sous la souris
+ * et qui se dissipe progressivement en grandissant. Les couleurs
+ * utilisent la palette chaude du site (marron et accent doré).
+ */
+.cursor-splash {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 1;
+  transform: scale(0.5);
+  will-change: transform, opacity;
+  animation: splash-fade 0.8s forwards ease-out;
+  z-index: 1000;
+}
+
+@keyframes splash-fade {
+  to {
+    opacity: 0;
+    transform: scale(4);
+  }
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--beige);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Conteneur générique */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Barre de navigation */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--brown);
+  color: var(--light);
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  font-weight: 500;
+}
+.site-nav a {
+  color: var(--light);
+  position: relative;
+  padding-bottom: 0.2rem;
+}
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transition: width 0.3s ease;
+}
+/* Lien de navigation actif */
+.site-nav a.active {
+  color: var(--accent);
+}
+.site-nav a:hover::after,
+.site-nav a:focus::after {
+  width: 100%;
+}
+.nav-btn {
+  background-color: var(--accent);
+  color: var(--light);
+  padding: 0.5rem 1.2rem;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+.nav-btn:hover,
+.nav-btn:focus {
+  background-color: var(--light);
+  color: var(--brown);
+}
+
+/* Boutons communs */
+.btn {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--light);
+  padding: 0.8rem 1.6rem;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.btn:hover,
+.btn:focus {
+  background-color: var(--brown);
+  color: var(--light);
+}
+.btn.small {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  margin-top: 60px; /* hauteur du header */
+}
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: -1;
+}
+.hero-content {
+  max-width: 800px;
+  padding: 2rem;
+  color: var(--light);
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.hero-subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+.hero-btn {
+  border-radius: 40px;
+  font-weight: 600;
+}
+
+/* Section Générique */
+section {
+  padding: 5rem 0;
+  /* Permet de compenser la hauteur du header lors du défilement vers une ancre */
+  scroll-margin-top: 80px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--brown);
+}
+.section-subtitle {
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  color: var(--brown-dark);
+}
+
+/* Featured Drinks */
+.featured {
+  background-color: var(--cream);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+.card {
+  background-color: var(--light);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  padding-bottom: 1.5rem;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+}
+.card img {
+  height: 180px;
+  object-fit: cover;
+}
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin: 1rem;
+  color: var(--brown);
+}
+.card p {
+  margin: 0 1rem 1rem;
+  font-size: 0.9rem;
+  color: var(--brown-dark);
+}
+.card-btn {
+  margin-left: 1rem;
+  margin-top: auto;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+/* Highlight row */
+.highlight-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+.highlight-card {
+  position: relative;
+  background-color: var(--light);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  gap: 1rem;
+}
+.highlight-card.dark {
+  background-color: var(--brown-dark);
+  color: var(--light);
+}
+.highlight-card.dark h4,
+.highlight-card.dark p {
+  color: var(--light);
+}
+.highlight-text h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+}
+.highlight-text p {
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+.highlight-card img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Daily Deal section */
+.daily {
+  background-color: var(--brown);
+  color: var(--light);
+  position: relative;
+  /* Bordures diagonales en haut et en bas */
+  clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+}
+.daily-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  align-items: center;
+  text-align: left;
+}
+.daily-card,
+.newsletter-card {
+  background-color: var(--light);
+  color: var(--brown);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+.daily-card h3,
+.newsletter-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+.daily-card p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+.daily-image img {
+  border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.newsletter-card p {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+.newsletter-card form {
+  display: flex;
+  gap: 0.5rem;
+}
+.newsletter-card input {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 4px;
+  font-family: inherit;
+}
+.newsletter-card button {
+  flex-shrink: 0;
+  border-radius: 20px;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--brown-dark);
+  color: var(--light);
+  padding: 4rem 0 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+.footer-grid h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+.footer-grid p,
+.footer-grid li,
+.footer-grid a {
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  color: var(--light);
+}
+.footer-grid a:hover,
+.footer-grid a:focus {
+  color: var(--accent);
+}
+.socials a {
+  margin-right: 0.6rem;
+  font-size: 1.2rem;
+  color: var(--light);
+  transition: color 0.3s ease;
+}
+.socials a:hover,
+.socials a:focus {
+  color: var(--accent);
+}
+.copyright {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Section contact & réservation */
+.contact-section {
+  background-color: var(--cream);
+  padding: 5rem 0;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+}
+.contact-card {
+  background-color: var(--light);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+.contact-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  color: var(--brown);
+}
+.contact-card p {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: var(--brown-dark);
+}
+.contact-card form {
+  display: flex;
+  flex-direction: column;
+}
+.contact-card form label {
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+.contact-card form input,
+.contact-card form textarea {
+  padding: 0.6rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(0,0,0,0.2);
+  border-radius: 4px;
+  font-family: inherit;
+}
+.contact-card form button {
+  align-self: start;
+  border-radius: 30px;
+}
+
+/* Animations au scroll */
+.animate {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.animate.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsivité */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.4rem;
+  }
+  .nav-container {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .nav-btn {
+    display: none; /* Masquer le bouton de réservation sur mobile pour simplifier */
+  }
+  .highlight-row {
+    grid-template-columns: 1fr;
+  }
+  .daily-grid {
+    grid-template-columns: 1fr;
+  }
+}
